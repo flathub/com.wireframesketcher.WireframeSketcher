@@ -13,11 +13,8 @@ mv WireframeSketcher ${FLATPAK_DEST}/
 
 find share -type f -exec install -Dm644 "{}" "${FLATPAK_DEST}/{}" \;
 
-install -Dm644 flatpak-dev-shim.jar ${FLATPAK_DEST}/flatpak-dev-shim.jar
-install -Dm644 flatpak-dev-shim.so ${FLATPAK_DEST}/lib/libflatpakdevshim.so
-
 mkdir ${FLATPAK_DEST}/bin
-ln -s ${FLATPAK_DEST}/WireframeSketcher/WireframeSketcher ${FLATPAK_DEST}/bin/WireframeSketcher
+install -Dm 755 launcher.sh ${FLATPAK_DEST}/bin/WireframeSketcher
 
 desktop-file-edit --set-key=Exec --set-value=WireframeSketcher --set-key=TryExec --set-value=WireframeSketcher ${FLATPAK_DEST}/share/applications/wireframesketcherstudio.desktop 
 
