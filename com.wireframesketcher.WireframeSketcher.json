@@ -1,14 +1,17 @@
 {
   "id": "com.wireframesketcher.WireframeSketcher",
   "runtime": "org.gnome.Platform",
-  "runtime-version": "50",
+  "runtime-version": "51",
   "sdk": "org.gnome.Sdk",
+  "sdk-extensions": [
+    "org.freedesktop.Sdk.Extension.openjdk25"
+  ],
   "command": "WireframeSketcher",
   "separate-locales": false,
   "tags": [
     "proprietary"
   ],
-  "rename-appdata-file": "wireframesketcherstudio.appdata.xml",
+  "rename-appdata-file": "wireframesketcherstudio.metainfo.xml",
   "rename-desktop-file": "wireframesketcherstudio.desktop",
   "rename-icon": "WireframeSketcher",
   "finish-args": [
@@ -38,47 +41,53 @@
         },
         {
           "type": "file",
-          "dest-filename": "sketcher.deb",
-          "url": "http://cdn.wireframesketcher.com/studio/dist/WireframeSketcher-7.4.4_amd64.deb",
-          "only-arches": [
-            "x86_64"
-          ],
-          "sha256": "e14ea1fe0976792be6aaf849f60f11b39dcc984d4dd98114e29fa6963469c59c"
+          "path": "launcher.sh"
         },
         {
           "type": "file",
           "dest-filename": "sketcher.deb",
-          "url": "http://cdn.wireframesketcher.com/studio/dist/WireframeSketcher-7.4.4_arm64.deb",
-          "only-arches": [
-            "aarch64"
-          ],
-          "sha256": "823f48d7fe214845c5659b73bac43c3a99a6a4a3b895b718520eb8bc2e47915e"
-        },
-        {
-          "type": "file",
-          "url": "https://wireframesketcher.com/flatpak/flatpak-dev-shim-1.0.1-20250331.142442-15.jar",
-          "sha256": "adf2c7210b3b42da6d35b075b9759adc7644d71fd1f8819ab751754e596b819e",
-          "dest-filename": "flatpak-dev-shim.jar"
-        },
-        {
-          "type": "file",
-          "url": "https://wireframesketcher.com/flatpak/flatpak-dev-shim-1.0.1-20250331.142442-15.amd64.so",
+          "url": "http://cdn.wireframesketcher.com/studio/dist/WireframeSketcher-7.5.0_amd64.deb",
           "only-arches": [
             "x86_64"
           ],
-          "sha256": "6460250a44558e8ccb475705a40273eb0065e8cf746839ff5f502fc184d2c3df",
-          "dest-filename": "flatpak-dev-shim.so"
+          "sha256": "8e41bd8f9f1522102d19d70824bc35f5d02a3a91f4834f601f6de0290b95ba44"
         },
         {
           "type": "file",
-          "url": "https://wireframesketcher.com/flatpak/flatpak-dev-shim-1.0.1-20250331.142442-15.arm64.so",
+          "dest-filename": "sketcher.deb",
+          "url": "http://cdn.wireframesketcher.com/studio/dist/WireframeSketcher-7.5.0_arm64.deb",
           "only-arches": [
             "aarch64"
           ],
-          "sha256": "3e21e098eab324afce4aed1249afb75d7a74decb0b0a18ff3d7198a166ae0fab",
-          "dest-filename": "flatpak-dev-shim.so"
+          "sha256": "4b51006c96725fc218c68e9419bb8bf66e454662d7bb04db55715b1beef3b15b"
         }
       ]
+    },
+    {
+        "name": "flatpak-dev-shim",
+        "buildsystem": "simple",
+        "build-options": {
+            "no-debuginfo": true,
+            "env": {
+                "JAVA_HOME": "/usr/lib/sdk/openjdk25/jvm/openjdk-25",
+                "PATH": "/usr/lib/sdk/openjdk25/bin:/usr/bin:/bin"
+            }
+        },
+        "build-commands": [
+            "mkdir -p flatpak-dev-shim/target/native flatpak-dev-shim/classes",
+            "cd flatpak-dev-shim && $JAVA_HOME/bin/javac --patch-module java.base=src/main/java -d classes $(find src/main/java -name \"*.java\")",
+            "cd flatpak-dev-shim && $JAVA_HOME/bin/jar cf target/flatpak-dev-shim.jar -C classes .",
+            "cd flatpak-dev-shim && make -C jni/ all",
+            "install -Dm644 flatpak-dev-shim/target/flatpak-dev-shim.jar ${FLATPAK_DEST}/flatpak-dev-shim.jar",
+            "install -Dm644 flatpak-dev-shim/target/libflatpakdevshim.so ${FLATPAK_DEST}/lib/libflatpakdevshim.so"
+        ],
+        "sources": [
+            {
+                "type": "git",
+                "url": "https://github.com/eclipse-linuxtools/org.eclipse.linuxtools.eclipse-build.git",
+                "commit": "7e08e0ad11c2f573f0529826beb271535eaaf10d"
+            }
+        ]
     }
   ]
 }
